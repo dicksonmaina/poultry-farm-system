@@ -5,8 +5,12 @@
 
 function kes($amount) { return 'KES ' . number_format($amount, 0); }
 
+require_once __DIR__ . '/../security.php';
+
 // Handle form submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    verify_csrf();
+    
     $db = getDB();
     $stmt = $db->prepare("INSERT INTO egg_production (flock_id, production_date, total_eggs, broken, rejected, medium, large, extra_large) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
     $stmt->execute([
@@ -112,6 +116,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
         <h2 class="text-xl font-bold mb-4 text-white">Record Egg Production</h2>
         <form method="POST">
             <input type="hidden" name="action" value="add">
+            <?= csrf_field() ?>
             <div class="mb-4">
                 <label class="block text-gray-400 text-sm mb-2">Flock</label>
                 <select name="flock_id" required class="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white">

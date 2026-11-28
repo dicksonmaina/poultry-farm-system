@@ -3,7 +3,11 @@
  * Login Page
  */
 
+require_once __DIR__ . '/../security.php';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    verify_csrf();
+    
     $username = $_POST['username'] ?? '';
     $password = $_POST['password'] ?? '';
     
@@ -56,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         <?php endif; ?>
         
         <form method="POST">
+            <?= csrf_field() ?>
             <div class="mb-4">
                 <label class="block text-gray-400 text-sm font-bold mb-2">Username</label>
                 <input type="text" name="username" required

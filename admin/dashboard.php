@@ -18,7 +18,6 @@ $egg_data = json_encode(array_map('intval',array_column($egg_rows,'e')));
 
 // Alerts
 $alerts = [];
-$low_feed = $pdo->query("SELECT name FROM flocks WHERE status='active' AND current_count > 0 LIMIT 3")->fetchAll();
 if($eggs_today == 0) $alerts[] = ['type'=>'warning','msg'=>'No egg collection recorded today'];
 if($mortality_week > 5) $alerts[] = ['type'=>'danger','msg'=>"$mortality_week bird deaths this week"];
 ?>
@@ -74,18 +73,18 @@ body{background:var(--bg);color:var(--text);font-family:'Inter',sans-serif;displ
   </div>
   <div class="status"><div class="dot"></div> System Live</div>
   <div class="nav-label">Operations</div>
-  <a href="dashboard.php" class="nav-item active">📊 Dashboard</a>
-  <a href="../flocks.php" class="nav-item">🐦 Flocks</a>
-  <a href="../birds.php" class="nav-item">🐓 Birds</a>
-  <a href="../egg_collection.php" class="nav-item">🥚 Egg Production</a>
+  <a href="../index.php?page=dashboard" class="nav-item active">📊 Dashboard</a>
+  <a href="../index.php?page=flocks" class="nav-item">🐦 Flocks</a>
+  <a href="../index.php?page=birds" class="nav-item">🐓 Birds</a>
+  <a href="../index.php?page=eggs" class="nav-item">🥚 Egg Production</a>
   <div class="nav-label">Management</div>
-  <a href="../feed.php" class="nav-item">🌾 Feed</a>
-  <a href="../vaccinations.php" class="nav-item">💉 Vaccinations</a>
-  <a href="../mortality.php" class="nav-item">📋 Mortality</a>
+  <a href="../index.php?page=feed" class="nav-item">🌾 Feed</a>
+  <a href="../index.php?page=vaccines" class="nav-item">💉 Vaccinations</a>
+  <a href="../index.php?page=mortality" class="nav-item">📋 Mortality</a>
   <div class="nav-label">Business</div>
-  <a href="../finance.php" class="nav-item">💰 Finance</a>
-  <a href="../sales.php" class="nav-item">🛒 Sales</a>
-  <a href="../reports.php" class="nav-item">📄 Reports</a>
+  <a href="../index.php?page=finance" class="nav-item">💰 Finance</a>
+  <a href="../index.php?page=sales" class="nav-item">🛒 Sales</a>
+  <a href="../index.php?page=reports" class="nav-item">📄 Reports</a>
 </aside>
 <div class="main">
   <div class="header">

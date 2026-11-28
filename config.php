@@ -33,7 +33,4 @@ try {
     die("Database connection failed: " . $e->getMessage());
 }
 
-function getDB() {
-    global $pdo;
-    return $pdo;
-}
+

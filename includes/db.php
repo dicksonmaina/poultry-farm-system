@@ -4,7 +4,7 @@
  * Uses env-based config from config.php
  */
 
-require_once __DIR__ . '/config.php';
+require_once __DIR__ . '/../config.php';
 
 function getDB() {
     static $pdo;

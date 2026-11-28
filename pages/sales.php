@@ -3,7 +3,11 @@
  * Sales Page
  */
 
+require_once __DIR__ . '/../security.php';
+
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
+    verify_csrf();
+    
     $db = getDB();
     $total = $_POST['quantity'] * $_POST['unit_price'];
     $stmt = $db->prepare("INSERT INTO sales (flock_id, product_type, quantity, unit_price, total_price, buyer_name, sale_date) VALUES (?, ?, ?, ?, ?, ?, ?)");
@@ -108,6 +112,7 @@ if (isset($_GET['export']) && $_GET['export'] === 'csv') {
         <h2 class="text-xl font-bold mb-4 text-white">Record Sale</h2>
         <form method="POST">
             <input type="hidden" name="action" value="add">
+            <?= csrf_field() ?>
             <div class="mb-4">
                 <label class="block text-gray-400 text-sm mb-2">Product Type</label>
                 <select name="product_type" required class="w-full px-3 py-2 rounded-lg bg-gray-800 border border-gray-700 text-white">

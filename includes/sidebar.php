@@ -16,30 +16,30 @@
     <nav class="s-nav">
         <div class="nav-section">
             <div class="nav-label">Operations</div>
-            <div class="nav-item active"><span class="nav-icon">📊</span> Dashboard</div>
-            <div class="nav-item"><span class="nav-icon">🐦</span> Flocks</div>
-            <div class="nav-item"><span class="nav-icon">🐓</span> Birds</div>
-            <div class="nav-item"><span class="nav-icon">🥚</span> Egg Production</div>
+            <div class="nav-item active"><a href="index.php?page=dashboard"><span class="nav-icon">📊</span> Dashboard</a></div>
+            <div class="nav-item"><a href="index.php?page=flocks"><span class="nav-icon">🐦</span> Flocks</a></div>
+            <div class="nav-item"><a href="index.php?page=birds"><span class="nav-icon">🐓</span> Birds</a></div>
+            <div class="nav-item"><a href="index.php?page=eggs"><span class="nav-icon">🥚</span> Egg Production</a></div>
         </div>
         <div class="nav-section">
             <div class="nav-label">Management</div>
-            <div class="nav-item"><span class="nav-icon">🌾</span> Feed Management</div>
-            <div class="nav-item"><span class="nav-icon">💉</span> Vaccinations</div>
-            <div class="nav-item"><span class="nav-icon">📋</span> Mortality</div>
-            <div class="nav-item"><span class="nav-icon">⚖️</span> Weight Tracking</div>
+            <div class="nav-item"><a href="index.php?page=feed"><span class="nav-icon">🌾</span> Feed Management</a></div>
+            <div class="nav-item"><a href="index.php?page=vaccines"><span class="nav-icon">💉</span> Vaccinations</a></div>
+            <div class="nav-item"><a href="index.php?page=mortality"><span class="nav-icon">📋</span> Mortality</a></div>
+            <div class="nav-item"><a href="index.php?page=weight"><span class="nav-icon">⚖️</span> Weight Tracking</a></div>
         </div>
         <div class="nav-section">
             <div class="nav-label">Business</div>
-            <div class="nav-item"><span class="nav-icon">💰</span> Finance</div>
-            <div class="nav-item"><span class="nav-icon">🛒</span> Sales</div>
-            <div class="nav-item"><span class="nav-icon">📄</span> Reports</div>
-            <div class="nav-item"><span class="nav-icon">📈</span> FCR Tracker</div>
+            <div class="nav-item"><a href="index.php?page=finance"><span class="nav-icon">💰</span> Finance</a></div>
+            <div class="nav-item"><a href="index.php?page=sales"><span class="nav-icon">🛒</span> Sales</a></div>
+            <div class="nav-item"><a href="index.php?page=reports"><span class="nav-icon">📄</span> Reports</a></div>
+            <div class="nav-item"><a href="index.php?page=dashboard#fcr"><span class="nav-icon">📈</span> FCR Tracker</a></div>
         </div>
         <div class="nav-section">
             <div class="nav-label">Intelligence</div>
-            <div class="nav-item"><span class="nav-icon">🧠</span> JARVIS AI</div>
-            <div class="nav-item"><span class="nav-icon">🎧</span> Support</div>
-            <div class="nav-item"><span class="nav-icon">⚙️</span> Settings</div>
+            <div class="nav-item"><a href="index.php?page=dashboard#ai"><span class="nav-icon">🧠</span> JARVIS AI</a></div>
+            <div class="nav-item"><a href="index.php?page=support"><span class="nav-icon">🎧</span> Support</a></div>
+            <div class="nav-item"><a href="index.php?page=settings"><span class="nav-icon">⚙️</span> Settings</a></div>
         </div>
     </nav>
 
