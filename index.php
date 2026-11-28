@@ -4,11 +4,13 @@
  * Routes requests to the appropriate page based on ?page= parameter
  */
 
+error_reporting(E_ALL);
+ini_set('display_errors', 1);
+ini_set('display_startup_errors', 1);
+
 require_once __DIR__ . '/config.php';
 require_once __DIR__ . '/security.php';
 require_once __DIR__ . '/includes/db.php';
-
-session_start();
 
 // Define available pages and their file paths
 $pages = [
@@ -63,6 +65,7 @@ $pageTitle = ucfirst(str_replace('_', ' ', $page)) . ' - Poultry Farm System';
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/heroicons@1.0.6/outline/index.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/style.css">
     <script>
         tailwind.config = {
